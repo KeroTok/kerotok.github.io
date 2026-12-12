@@ -74,7 +74,7 @@
             z-index: 100;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            background: rgba(10, 10, 10, 0.72);
+            background: rgba(10, 10, 10, 0.78);
             border-bottom: 1px solid var(--border-glass);
             padding: 16px 32px;
             display: flex;
@@ -91,6 +91,7 @@
             letter-spacing: -0.5px;
             text-decoration: none;
             color: var(--text-main);
+            cursor: pointer;
         }
 
         .logo-icon {
@@ -115,14 +116,57 @@
             gap: 12px;
         }
 
+        .nav-tab-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .nav-tab-btn.active {
+            background: var(--custom-accent);
+            border-color: var(--custom-accent);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(254, 44, 85, 0.35);
+        }
+
         .version-badge {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--border-glass);
-            padding: 6px 12px;
+            padding: 7px 13px;
             border-radius: 20px;
             font-size: 0.82rem;
             font-weight: 600;
             color: var(--accent-cyan);
+        }
+
+        /* Views Switching */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Hero Section */
@@ -183,7 +227,7 @@
         .cta-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
             align-items: center;
         }
 
@@ -196,7 +240,7 @@
             text-decoration: none;
             font-size: 1.05rem;
             font-weight: 700;
-            padding: 16px 32px;
+            padding: 16px 30px;
             border-radius: 14px;
             border: none;
             cursor: pointer;
@@ -221,11 +265,12 @@
             backdrop-filter: blur(12px);
             color: var(--text-main);
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 600;
-            padding: 16px 24px;
+            padding: 16px 22px;
             border-radius: 14px;
             border: 1px solid var(--border-glass);
+            cursor: pointer;
             transition: all 0.25s ease;
         }
 
@@ -540,18 +585,200 @@
             color: var(--accent-cyan);
         }
 
+        /* Legal / Terms & Privacy View */
+        .legal-container {
+            max-width: 880px;
+            margin: 44px auto 80px;
+            padding: 0 24px;
+        }
+
+        .legal-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-2px);
+        }
+
+        .legal-quick-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .legal-jump-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .legal-jump-btn:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .legal-card {
+            background: rgba(18, 18, 22, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-glass);
+            border-radius: 26px;
+            padding: 42px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .legal-header {
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        .legal-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            letter-spacing: -0.8px;
+        }
+
+        .legal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .meta-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .meta-pill strong {
+            color: #fff;
+        }
+
+        .part-banner {
+            margin: 38px 0 24px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(254, 44, 85, 0.16), rgba(37, 244, 238, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #fff;
+        }
+
+        .legal-section {
+            margin-bottom: 28px;
+        }
+
+        .legal-section h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .legal-section p {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.96rem;
+            line-height: 1.68;
+            margin-bottom: 12px;
+        }
+
+        .legal-section ul {
+            margin: 10px 0 14px 20px;
+            display: grid;
+            gap: 7px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .legal-section ul li::marker {
+            color: var(--custom-accent);
+        }
+
+        .legal-signoff {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-glass);
+            text-align: center;
+        }
+
+        .legal-signoff p {
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .legal-tagline {
+            font-weight: 800;
+            font-size: 1.05rem;
+            background: linear-gradient(90deg, var(--accent-cyan), #ffffff, var(--custom-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
         footer {
             border-top: 1px solid var(--border-glass);
             padding: 28px 24px;
             text-align: center;
             color: var(--text-muted);
             font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
         }
 
-        footer a {
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        footer a, .footer-link-btn {
             color: var(--text-main);
             text-decoration: none;
             font-weight: 600;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover, .footer-link-btn:hover {
+            color: var(--accent-cyan);
         }
 
         @media (max-width: 860px) {
@@ -562,8 +789,14 @@
             h1 {
                 font-size: 2.5rem;
             }
-            .install-box {
+            .install-box, .legal-card {
                 padding: 24px 20px;
+            }
+            header {
+                padding: 14px 18px;
+            }
+            .version-badge {
+                display: none;
             }
         }
     </style>
@@ -574,197 +807,512 @@
     <div class="glow-orb glow-2"></div>
 
     <header>
-        <a href="#" class="logo">
+        <div class="logo" onclick="switchView('home')">
             <div class="logo-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
                 </svg>
             </div>
             KeroTok
-        </a>
+        </div>
         <div class="nav-actions">
+            <button type="button" class="nav-tab-btn active" id="navHomeBtn" onclick="switchView('home')">
+                Home
+            </button>
+            <button type="button" class="nav-tab-btn" id="navLegalBtn" onclick="switchView('legal')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                Privacy &amp; Terms
+            </button>
             <span class="version-badge">v3.5 Chrome Extension</span>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div>
-                <div class="hero-tag">
-                    <span></span>
-                    Built for TikTok on Desktop Browsers
-                </div>
-                <h1>Give <span class="tiktok-glitch-text">TikTok</span> a Fresh Look and Extra Power</h1>
-                <p>
-                    KeroTok is a fast, lightweight browser extension that lets you customize accent colors, download videos and audio without watermarks, rearrange UI elements, and display custom badges.
-                </p>
-                <div class="cta-group">
-                    <a href="https://github.com/Rud10k/KeroTok" target="_blank" rel="noopener noreferrer" class="btn-download" id="downloadBtn">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7 10 12 15 17 10"/>
-                            <line x1="12" y1="15" x2="12" y2="3"/>
-                        </svg>
-                        Download on GitHub
-                    </a>
-                    <a href="#install" class="btn-secondary">
-                        How to Install
-                    </a>
-                </div>
-            </div>
-
-            <div class="preview-card">
-                <div class="mockup-screen">
-                    <div class="mockup-top">
-                        <div class="mockup-tabs">
-                            <span>Following</span>
-                            <span class="active">For You</span>
-                        </div>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                        </svg>
+    <!-- HOME PAGE VIEW -->
+    <div id="homeView" class="page-view active">
+        <main>
+            <section class="hero">
+                <div>
+                    <div class="hero-tag">
+                        <span></span>
+                        Built for TikTok on Desktop Browsers
                     </div>
+                    <h1>Give <span class="tiktok-glitch-text">TikTok</span> a Fresh Look and Extra Power</h1>
+                    <p>
+                        KeroTok is a fast, lightweight browser extension that lets you customize accent colors, download videos and audio without watermarks, rearrange UI elements, and display custom badges.
+                    </p>
+                    <div class="cta-group">
+                        <a href="https://github.com/Rud10k/KeroTok" target="_blank" rel="noopener noreferrer" class="btn-download" id="downloadBtn">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download on GitHub
+                        </a>
+                        <a href="#install" class="btn-secondary">
+                            How to Install
+                        </a>
+                        <button type="button" class="btn-secondary" onclick="switchView('legal')">
+                            Privacy &amp; Terms
+                        </button>
+                    </div>
+                </div>
 
-                    <div class="mockup-center-visual">
-                        <div class="pulse-ring">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2">
-                                <polygon points="5 3 19 12 5 21 5 3"/>
+                <div class="preview-card">
+                    <div class="mockup-screen">
+                        <div class="mockup-top">
+                            <div class="mockup-tabs">
+                                <span>Following</span>
+                                <span class="active">For You</span>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                             </svg>
                         </div>
-                        <p style="font-weight: 600; font-size: 0.95rem;">Try switching accent colors below</p>
-                    </div>
 
-                    <div class="mockup-bottom">
-                        <div class="video-info">
-                            <h4>@rudolf_the_tiktoker <span class="badge-verified">KeroTok</span></h4>
-                            <p>Liquid Glass UI + Watermark-Free Video &amp; MP3</p>
-                        </div>
-                        <div class="side-actions">
-                            <div class="action-btn" title="Like">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        <div class="mockup-center-visual">
+                            <div class="pulse-ring">
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
                                 </svg>
                             </div>
-                            <a href="https://github.com/Rud10k/KeroTok" target="_blank" rel="noopener noreferrer" class="action-btn" title="Download Extension">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="7 10 12 15 17 10"/>
-                                    <line x1="12" y1="15" x2="12" y2="3"/>
-                                </svg>
-                            </a>
+                            <p style="font-weight: 600; font-size: 0.95rem;">Try switching accent colors below</p>
+                        </div>
+
+                        <div class="mockup-bottom">
+                            <div class="video-info">
+                                <h4>@rudolf_the_tiktoker <span class="badge-verified">KeroTok</span></h4>
+                                <p>Liquid Glass UI + Watermark-Free Video &amp; MP3</p>
+                            </div>
+                            <div class="side-actions">
+                                <div class="action-btn" title="Like">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                    </svg>
+                                </div>
+                                <a href="https://github.com/Rud10k/KeroTok" target="_blank" rel="noopener noreferrer" class="action-btn" title="Download Extension">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme-picker">
+                        <span>Accent color:</span>
+                        <div class="swatches">
+                            <div class="swatch active" style="background: #fe2c55;" data-color="#fe2c55"></div>
+                            <div class="swatch" style="background: #25f4ee;" data-color="#25f4ee"></div>
+                            <div class="swatch" style="background: #a855f7;" data-color="#a855f7"></div>
+                            <div class="swatch" style="background: #10b981;" data-color="#10b981"></div>
+                            <div class="swatch" style="background: #f97316;" data-color="#f97316"></div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="theme-picker">
-                    <span>Accent color:</span>
-                    <div class="swatches">
-                        <div class="swatch active" style="background: #fe2c55;" data-color="#fe2c55"></div>
-                        <div class="swatch" style="background: #25f4ee;" data-color="#25f4ee"></div>
-                        <div class="swatch" style="background: #a855f7;" data-color="#a855f7"></div>
-                        <div class="swatch" style="background: #10b981;" data-color="#10b981"></div>
-                        <div class="swatch" style="background: #f97316;" data-color="#f97316"></div>
+            <section class="features">
+                <h2 class="section-title">Key KeroTok Features</h2>
+                <div class="grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/>
+                                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>Accent Colors &amp; Liquid Glass UI</h3>
+                        <p>Switch accent colors on the fly, enjoy translucent glass panels, and customize your visual vibe with smooth animations.</p>
                     </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </div>
+                        <h3>Watermark-Free Video &amp; MP3</h3>
+                        <p>Save TikTok videos without watermarks or extract audio tracks cleanly whenever you want to keep your favorites.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                        </div>
+                        <h3>Layout &amp; UI Tweaks</h3>
+                        <p>Rearrange or hide interface elements to keep your screen focused, clean, and tailored to how you browse.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>Custom User Badges</h3>
+                        <p>Stand out with special creator and beta-tester badges shown right inside the KeroTok-enhanced TikTok view.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="install-box" id="install">
+                <h2>How to Install KeroTok in Google Chrome</h2>
+                <p class="install-intro">
+                    Because KeroTok is distributed directly from GitHub as an unpacked extension, installing it takes less than two minutes on Chrome, Brave, Edge, or any Chromium-based browser.
+                </p>
+                <ul class="steps-list">
+                    <li>
+                        <span class="step-num">1</span>
+                        <div class="step-content">
+                            <strong>Download &amp; Extract the Repository</strong>
+                            <span>Click <strong>Download on GitHub</strong> above, select <strong>Code &rarr; Download ZIP</strong> on the repository page, and extract the ZIP archive into a permanent folder on your computer (do not delete or move this folder afterward).</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">2</span>
+                        <div class="step-content">
+                            <strong>Open Extensions &amp; Enable Developer Mode</strong>
+                            <span>Open a new tab, go to <code>chrome://extensions</code>, and toggle on <strong>Developer mode</strong> in the top-right corner.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">3</span>
+                        <div class="step-content">
+                            <strong>Load the Unpacked Extension</strong>
+                            <span>Click <strong>Load unpacked</strong> in the top-left toolbar and select the extracted folder that contains <code>manifest.json</code> (if there is a nested subfolder with the same name, select the inner folder that directly holds <code>manifest.json</code>).</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">4</span>
+                        <div class="step-content">
+                            <strong>Open TikTok &amp; Customize</strong>
+                            <span>Make sure <strong>KeroTok</strong> is toggled on in your extensions list, open <code>tiktok.com</code>, and refresh the page if it was already open.</span>
+                        </div>
+                    </li>
+                </ul>
+                <div class="install-tip">
+                    <strong>Tip for updates:</strong> Whenever a new version is pushed to <code>Rud10k/KeroTok</code>, download the updated ZIP, extract it into your folder, and click the circular <strong>Refresh / Reload</strong> icon on the KeroTok card inside <code>chrome://extensions</code>.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PRIVACY POLICY & TERMS OF USE VIEW -->
+    <div id="legalView" class="page-view">
+        <div class="legal-container">
+            <div class="legal-topbar">
+                <button type="button" class="back-btn" onclick="switchView('home')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Back to KeroTok
+                </button>
+                <div class="legal-quick-nav">
+                    <a href="#part-1" class="legal-jump-btn">Part I: Privacy Policy</a>
+                    <a href="#part-2" class="legal-jump-btn">Part II: Terms of Use</a>
                 </div>
             </div>
-        </section>
 
-        <section class="features">
-            <h2 class="section-title">Key KeroTok Features</h2>
-            <div class="grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/>
-                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
-                        </svg>
+            <article class="legal-card">
+                <div class="legal-header">
+                    <h1>KeroTok – Privacy Policy &amp; Terms of Use</h1>
+                    <div class="legal-meta">
+                        <div class="meta-pill"><strong>Company:</strong> Kero (formerly known as rud10k)</div>
+                        <div class="meta-pill"><strong>Product:</strong> KeroTok Browser Extension</div>
+                        <div class="meta-pill"><strong>Last Updated:</strong> December 11, 2026</div>
                     </div>
-                    <h3>Accent Colors &amp; Liquid Glass UI</h3>
-                    <p>Switch accent colors on the fly, enjoy translucent glass panels, and customize your visual vibe with smooth animations.</p>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7 10 12 15 17 10"/>
-                            <line x1="12" y1="15" x2="12" y2="3"/>
-                        </svg>
-                    </div>
-                    <h3>Watermark-Free Video &amp; MP3</h3>
-                    <p>Save TikTok videos without watermarks or extract audio tracks cleanly whenever you want to keep your favorites.</p>
+                <div class="part-banner" id="part-1">PART I – PRIVACY POLICY</div>
+
+                <div class="legal-section">
+                    <h3>1. Introduction</h3>
+                    <p>Welcome to KeroTok, a browser extension developed and maintained by Kero (formerly known as rud10k).</p>
+                    <p>We respect user privacy and believe that personal information should remain private. Our goal is to provide useful browser extension features without unnecessarily collecting, storing, selling, or distributing users' personal information.</p>
+                    <p>By installing or using KeroTok, you acknowledge this Privacy Policy.</p>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                            <line x1="3" y1="9" x2="21" y2="9"/>
-                            <line x1="9" y1="21" x2="9" y2="9"/>
-                        </svg>
-                    </div>
-                    <h3>Layout &amp; UI Tweaks</h3>
-                    <p>Rearrange or hide interface elements to keep your screen focused, clean, and tailored to how you browse.</p>
+                <div class="legal-section">
+                    <h3>2. Information Collection</h3>
+                    <p>Kero does not intentionally collect, request, or maintain users' personal information through KeroTok unless explicitly disclosed.</p>
+                    <p>We do not intend to collect:</p>
+                    <ul>
+                        <li>Personal identification information.</li>
+                        <li>Real names or home addresses.</li>
+                        <li>Private messages.</li>
+                        <li>Personal photographs or videos.</li>
+                        <li>Account passwords.</li>
+                        <li>Login credentials.</li>
+                        <li>Payment information.</li>
+                        <li>Personal browsing history.</li>
+                    </ul>
+                    <p>We do not operate KeroTok with the intention of monitoring users or gathering personal information.</p>
+                    <p>However, certain browser permissions and third-party services may process technical information necessary for specific features. Users should review the extension's permissions before installation.</p>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                        </svg>
-                    </div>
-                    <h3>Custom User Badges</h3>
-                    <p>Stand out with special creator and beta-tester badges shown right inside the KeroTok-enhanced TikTok view.</p>
+                <div class="legal-section">
+                    <h3>3. Data Storage</h3>
+                    <p>KeroTok is not designed to maintain a database of users' personal information.</p>
+                    <p>Kero does not intentionally create user profiles, maintain personal tracking records, or store private user information on company servers.</p>
+                    <p>If a particular feature uses local browser storage, that information may remain on the user's own device.</p>
                 </div>
-            </div>
-        </section>
 
-        <section class="install-box" id="install">
-            <h2>How to Install KeroTok in Google Chrome</h2>
-            <p class="install-intro">
-                Because KeroTok is distributed directly from GitHub as an unpacked extension, installing it takes less than two minutes on Chrome, Brave, Edge, or any Chromium-based browser.
-            </p>
-            <ul class="steps-list">
-                <li>
-                    <span class="step-num">1</span>
-                    <div class="step-content">
-                        <strong>Download &amp; Extract the Repository</strong>
-                        <span>Click <strong>Download on GitHub</strong> above, select <strong>Code &rarr; Download ZIP</strong> on the repository page, and extract the ZIP archive into a permanent folder on your computer (do not delete or move this folder afterward).</span>
-                    </div>
-                </li>
-                <li>
-                    <span class="step-num">2</span>
-                    <div class="step-content">
-                        <strong>Open Extensions &amp; Enable Developer Mode</strong>
-                        <span>Open a new tab, go to <code>chrome://extensions</code>, and toggle on <strong>Developer mode</strong> in the top-right corner.</span>
-                    </div>
-                </li>
-                <li>
-                    <span class="step-num">3</span>
-                    <div class="step-content">
-                        <strong>Load the Unpacked Extension</strong>
-                        <span>Click <strong>Load unpacked</strong> in the top-left toolbar and select the extracted folder that contains <code>manifest.json</code> (if there is a nested subfolder with the same name, select the inner folder that directly holds <code>manifest.json</code>).</span>
-                    </div>
-                </li>
-                <li>
-                    <span class="step-num">4</span>
-                    <div class="step-content">
-                        <strong>Open TikTok &amp; Customize</strong>
-                        <span>Make sure <strong>KeroTok</strong> is toggled on in your extensions list, open <code>tiktok.com</code>, and refresh the page if it was already open.</span>
-                    </div>
-                </li>
-            </ul>
-            <div class="install-tip">
-                <strong>Tip for updates:</strong> Whenever a new version is pushed to <code>Rud10k/KeroTok</code>, download the updated ZIP, extract it into your folder, and click the circular <strong>Refresh / Reload</strong> icon on the KeroTok card inside <code>chrome://extensions</code>.
-            </div>
-        </section>
-    </main>
+                <div class="legal-section">
+                    <h3>4. Data Selling and Sharing</h3>
+                    <p>Kero does not sell users' personal information.</p>
+                    <p>We do not intentionally distribute private user information to advertisers, marketing companies, or unrelated third parties.</p>
+                    <p>We do not operate a business model based on selling personal user information.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>5. Passwords and Account Security</h3>
+                    <p>KeroTok is not designed to steal, collect, or distribute passwords, authentication tokens, or login credentials.</p>
+                    <p>Kero does not encourage unauthorized access to other people's accounts.</p>
+                    <p>Users should never install modified or suspicious versions of KeroTok from unknown sources.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>6. Third-Party Services</h3>
+                    <p>KeroTok may interact with third-party websites and services, including TikTok.</p>
+                    <p>Kero does not control the privacy policies, security practices, or data-handling procedures of third-party platforms.</p>
+                    <p>Any information processed directly by third-party platforms is subject to their own privacy policies and terms.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>7. Privacy Policy Changes</h3>
+                    <p>Kero reserves the right to update this Privacy Policy when necessary.</p>
+                    <p>Changes may occur due to new features, security improvements, legal requirements, or changes in the extension's functionality.</p>
+                    <p>Continued use of KeroTok after an update constitutes acceptance of the revised policy, where legally permitted.</p>
+                </div>
+
+                <div class="part-banner" id="part-2">PART II – TERMS OF USE</div>
+
+                <div class="legal-section">
+                    <h3>8. Acceptance of Terms</h3>
+                    <p>By downloading, installing, accessing, or using KeroTok, you agree to these Terms of Use.</p>
+                    <p>If you do not agree with these terms, you should discontinue using and uninstall the extension.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>9. Intended Purpose</h3>
+                    <p>KeroTok is a browser extension designed to provide additional functionality and customization options.</p>
+                    <p>The extension is developed independently by Kero.</p>
+                    <p>Its features are provided for personal, educational, experimental, and other legitimate purposes.</p>
+                    <p>Users are responsible for ensuring that their use of individual features complies with applicable laws and third-party platform rules.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>10. Third-Party Platform Independence</h3>
+                    <p>KeroTok is an independent project.</p>
+                    <p>Kero is NOT affiliated with, endorsed by, sponsored by, or officially connected to:</p>
+                    <ul>
+                        <li>TikTok.</li>
+                        <li>ByteDance.</li>
+                        <li>Google.</li>
+                        <li>Google Chrome.</li>
+                        <li>Opera.</li>
+                        <li>Any other third-party platform unless explicitly stated.</li>
+                    </ul>
+                    <p>All third-party names, trademarks, and logos belong to their respective owners.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>11. Account Bans and Restrictions</h3>
+                    <p>Kero is not responsible for account bans, suspensions, restrictions, warnings, limitations, or other enforcement actions imposed by third-party platforms.</p>
+                    <p>This includes, but is not limited to:</p>
+                    <ul>
+                        <li>TikTok account bans.</li>
+                        <li>Temporary account suspensions.</li>
+                        <li>Permanent account suspensions.</li>
+                        <li>Feature restrictions.</li>
+                        <li>Upload limitations.</li>
+                        <li>Community restrictions.</li>
+                        <li>Login restrictions.</li>
+                        <li>Reduced account visibility.</li>
+                        <li>Other platform-related penalties.</li>
+                    </ul>
+                    <p>If a user experiences a ban or restriction after using KeroTok, Kero does not automatically accept responsibility for that action.</p>
+                    <p>Third-party platforms independently determine their enforcement decisions.</p>
+                    <p>Users acknowledge that browser extensions and modifications may potentially conflict with third-party platform rules.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>12. Community Removals and Membership Restrictions</h3>
+                    <p>Kero is not responsible if a user is removed, suspended, banned, restricted, or excluded from any online community, group, server, forum, social network, or membership platform because of their use of KeroTok.</p>
+                    <p>This includes situations where:</p>
+                    <ul>
+                        <li>A community administrator removes a user.</li>
+                        <li>A moderator restricts a user's access.</li>
+                        <li>A community prohibits certain browser extensions.</li>
+                        <li>A platform considers particular extension activity unacceptable.</li>
+                        <li>A user loses access to a group or online community.</li>
+                    </ul>
+                    <p>Such decisions are made by the respective community owners, administrators, moderators, or platform operators.</p>
+                    <p>Kero does not control these decisions and cannot guarantee continued membership in any third-party community.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>13. Bullying, Harassment and User Behaviour</h3>
+                    <p>Kero does not support, encourage, organize, promote, or participate in bullying, harassment, discrimination, intimidation, threats, or abusive behaviour.</p>
+                    <p>KeroTok is not intended to facilitate harassment or harm against other individuals.</p>
+                    <p>Users are solely responsible for their actions, communications, content, and behaviour while using the extension.</p>
+                    <p>Kero is not responsible for independent actions performed by users, including bullying, harassment, threats, offensive communications, or other inappropriate behaviour.</p>
+                    <p>If a user uses KeroTok to participate in harmful or abusive activities, such behaviour does not represent the values, intentions, or official position of Kero.</p>
+                    <p>We do not tolerate using our product as an excuse to harm others.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>14. Official and Unofficial Downloads</h3>
+                    <p>Users should download KeroTok exclusively from sources officially published or authorized by Kero.</p>
+                    <p>Kero cannot guarantee the authenticity, integrity, or safety of copies distributed through unofficial websites, unknown download pages, modified repositories, third-party file-sharing platforms, or unauthorized distributors.</p>
+                    <p>If a user downloads an unofficial, modified, infected, or malicious version of KeroTok and subsequently experiences:</p>
+                    <ul>
+                        <li>Viruses.</li>
+                        <li>Malware infections.</li>
+                        <li>Spyware.</li>
+                        <li>Stolen passwords.</li>
+                        <li>Stolen accounts.</li>
+                        <li>Unauthorized access.</li>
+                        <li>Personal information theft.</li>
+                        <li>Device damage.</li>
+                        <li>Financial losses.</li>
+                        <li>Other security incidents.</li>
+                    </ul>
+                    <p>Kero shall not be responsible for damages caused by unauthorized modifications, malicious distributions, or unofficial copies, to the extent permitted by applicable law.</p>
+                    <p>Users should verify the authenticity of downloads before installing them.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>15. Security Disclaimer</h3>
+                    <p>Although Kero aims to develop KeroTok responsibly, we cannot guarantee that software will always be completely free of bugs, vulnerabilities, compatibility problems, or security risks.</p>
+                    <p>Users install and operate the extension at their own discretion.</p>
+                    <p>Kero recommends reviewing extension permissions and obtaining updates only from trusted sources.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>16. Feature Legality and Responsibility</h3>
+                    <p>KeroTok includes various features intended for legitimate use.</p>
+                    <p>We believe that providing additional browser functionality and customization options is not inherently illegal.</p>
+                    <p>However, the legality of specific actions may depend on:</p>
+                    <ul>
+                        <li>Local and international laws.</li>
+                        <li>Third-party platform terms.</li>
+                        <li>Copyright restrictions.</li>
+                        <li>User permissions.</li>
+                        <li>The specific way a feature is used.</li>
+                    </ul>
+                    <p>Kero does not authorize users to violate laws, bypass security protections, steal content, access unauthorized accounts, or infringe other people's rights.</p>
+                    <p>Users are responsible for understanding and following applicable rules.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>17. User Responsibility</h3>
+                    <p>Every KeroTok user is responsible for:</p>
+                    <ul>
+                        <li>Their own actions.</li>
+                        <li>Their own uploaded content.</li>
+                        <li>Their interactions with other people.</li>
+                        <li>Their use of third-party platforms.</li>
+                        <li>Their compliance with applicable laws.</li>
+                        <li>Their account security.</li>
+                        <li>Their decisions when using extension features.</li>
+                    </ul>
+                    <p>Kero does not take responsibility for misuse of the extension by individual users.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>18. No Warranty</h3>
+                    <p>KeroTok is provided on an "AS IS" and "AS AVAILABLE" basis, to the extent permitted by law.</p>
+                    <p>Kero does not guarantee:</p>
+                    <ul>
+                        <li>Continuous availability.</li>
+                        <li>Error-free operation.</li>
+                        <li>Compatibility with every browser version.</li>
+                        <li>Compatibility with every third-party website.</li>
+                        <li>Permanent availability of individual features.</li>
+                        <li>That third-party platforms will allow every feature to operate indefinitely.</li>
+                    </ul>
+                    <p>Features may be changed, discontinued, updated, or removed without prior notice where legally permitted.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>19. Limitation of Liability</h3>
+                    <p>To the maximum extent permitted by applicable law, Kero shall not be liable for indirect, incidental, special, or consequential damages arising from the use or inability to use KeroTok.</p>
+                    <p>This includes losses associated with third-party account restrictions, community removals, unauthorized copies, malicious modifications, service interruptions, or user misconduct.</p>
+                    <p>Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>20. Updates and Modifications</h3>
+                    <p>Kero reserves the right to:</p>
+                    <ul>
+                        <li>Introduce new features.</li>
+                        <li>Modify existing functionality.</li>
+                        <li>Remove outdated features.</li>
+                        <li>Improve security.</li>
+                        <li>Change the user interface.</li>
+                        <li>Update these Terms of Use.</li>
+                        <li>Discontinue the extension.</li>
+                    </ul>
+                    <p>Users are encouraged to review this document periodically.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>21. Termination of Use</h3>
+                    <p>Users may stop using KeroTok at any time by uninstalling the extension.</p>
+                    <p>Kero may discontinue distribution or support of KeroTok when necessary.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>22. Contact and Ownership</h3>
+                    <p>KeroTok is developed and maintained by:</p>
+                    <p><strong>Kero (formerly known as rud10k).</strong></p>
+                    <p>KeroTok is an independent software project and is not an official product of TikTok or ByteDance.</p>
+                    <p>For questions regarding these policies, users should contact Kero through the official project communication channels.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>23. Final Agreement</h3>
+                    <p>By installing or using KeroTok, you acknowledge that you have read and understood this Privacy Policy and Terms of Use.</p>
+                    <p>You understand that Kero provides the extension independently, does not control third-party platforms, and cannot guarantee that third-party services will permit every feature.</p>
+                </div>
+
+                <div class="legal-signoff">
+                    <p>Thank you for using KeroTok.</p>
+                    <div class="legal-tagline">Kero – Independent Development. Privacy. Customization.</div>
+                </div>
+            </article>
+        </div>
+    </div>
 
     <footer>
-        Created by <a href="https://github.com/Rud10k/KeroTok" target="_blank" rel="noopener noreferrer">Rud10k</a> &bull; Open Source on GitHub
+        <div class="footer-links">
+            <button type="button" class="footer-link-btn" onclick="switchView('home')">Home</button>
+            <span>&bull;</span>
+            <button type="button" class="footer-link-btn" onclick="switchView('legal')">Privacy Policy &amp; Terms of Use</button>
+            <span>&bull;</span>
+            <a href="https://github.com/Rud10k/KeroTok" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        </div>
+        <div>Created by <a href="https://github.com/Rud10k/KeroTok" target="_blank" rel="noopener noreferrer">Kero (Rud10k)</a> &bull; Open Source on GitHub</div>
     </footer>
 
     <script>
+        // Accent color switcher
         const swatches = document.querySelectorAll('.swatch');
         const root = document.documentElement;
 
@@ -775,6 +1323,42 @@
                 const color = swatch.getAttribute('data-color');
                 root.style.setProperty('--custom-accent', color);
             });
+        });
+
+        // Page view switcher (Home <-> Privacy & Terms)
+        function switchView(viewName, updateHash = true) {
+            const homeView = document.getElementById('homeView');
+            const legalView = document.getElementById('legalView');
+            const navHomeBtn = document.getElementById('navHomeBtn');
+            const navLegalBtn = document.getElementById('navLegalBtn');
+
+            if (viewName === 'legal') {
+                homeView.classList.remove('active');
+                legalView.classList.add('active');
+                navHomeBtn.classList.remove('active');
+                navLegalBtn.classList.add('active');
+                if (updateHash) {
+                    history.replaceState(null, '', '#terms');
+                }
+            } else {
+                legalView.classList.remove('active');
+                homeView.classList.add('active');
+                navLegalBtn.classList.remove('active');
+                navHomeBtn.classList.add('active');
+                if (updateHash) {
+                    history.replaceState(null, '', window.location.pathname);
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Support direct linking via #terms or #part-1 / #part-2
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash;
+            if (hash === '#terms' || hash === '#part-1' || hash === '#part-2') {
+                switchView('legal', false);
+            }
         });
     </script>
 </body>
